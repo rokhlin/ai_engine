@@ -680,7 +680,7 @@ else:
 
 # Image Editing Suite & Style Transfer
 AI_EDITING_PROVIDER: str = str(settings.get("AI_EDITING_PROVIDER") or os.environ.get("AI_EDITING_PROVIDER", "gemini")).strip().lower()
-AI_EDITING_MODEL: str = str(settings.get("AI_EDITING_MODEL") or os.environ.get("AI_EDITING_MODEL", "gemini-nano-banana")).strip()
+AI_EDITING_MODEL: str = str(settings.get("AI_EDITING_MODEL") or os.environ.get("AI_EDITING_MODEL", "gemini-3.1-flash-image")).strip()
 AI_EDITING_FALLBACK_ENABLED: bool = bool(settings.get("AI_EDITING_FALLBACK_ENABLED", True))
 AI_EDITING_STYLE_STRENGTH: float = float(settings.get("AI_EDITING_STYLE_STRENGTH", 0.40))
 AI_EDITING_PRESERVE_FACES: bool = bool(settings.get("AI_EDITING_PRESERVE_FACES", True))

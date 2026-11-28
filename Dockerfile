@@ -1,10 +1,10 @@
 # Builder stage for Python dependencies
-FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04 AS python-builder
+FROM nvidia/cuda:12.6.0-cudnn-runtime-ubuntu24.04 AS python-builder
 WORKDIR /app
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install Python 3.10 and build essentials for compiling native wheels
+# Install Python 3.12 and build essentials for compiling native wheels
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     python3-pip \
@@ -22,7 +22,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir --force-reinstall --no-deps onnxruntime-gpu
 
 # Final runtime stage with NVIDIA CUDA & cuDNN libraries
-FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04 AS runtime
+FROM nvidia/cuda:12.6.0-cudnn-runtime-ubuntu24.04 AS runtime
 ENV PYTHONUNBUFFERED=1 \
     DEBIAN_FRONTEND=noninteractive \
     PATH="/opt/venv/bin:$PATH" \
